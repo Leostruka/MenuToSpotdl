@@ -1,43 +1,84 @@
-
-<!--- mdformat-toc start --slug=github --->
-
-<!---
-!!! IF EDITING THE README, ENSURE TO COPY THE WHOLE FILE TO index.md in `/docs/` AND REMOVE THE REFERENCES TO ReadTheDocs THERE.
---->
-
 <div align="center">
 
-# spotDL v4
+# MenuToSpotdl
 
-**spotDL** finds songs from Spotify playlists on YouTube and downloads them - along with album art, lyrics and metadata.
-
+**Menu-driven PowerShell wrapper for spotDL** - Download music from Spotify with an easy-to-use interface
 
 [![MIT License](https://img.shields.io/github/license/spotdl/spotify-downloader?color=44CC11&style=flat-square)](https://github.com/spotDL/spotify-downloader/blob/master/LICENSE)
-[![PyPI version](https://img.shields.io/pypi/pyversions/spotDL?color=%2344CC11&style=flat-square)](https://pypi.org/project/spotdl/)
-[![PyPi downloads](https://img.shields.io/pypi/dw/spotDL?label=downloads@pypi&color=344CC11&style=flat-square)](https://pypi.org/project/spotdl/)
-![Contributors](https://img.shields.io/github/contributors/spotDL/spotify-downloader?style=flat-square)
-[![Discord](https://img.shields.io/discord/771628785447337985?label=discord&logo=discord&style=flat-square)](https://discord.gg/xCa23pwJWY)
 
-> spotDL: The fastest, easiest and most accurate command-line music downloader.
+> A PowerShell-based menu interface for spotDL with advanced features like batch downloads, iTunes integration, and configuration management.
+
 </div>
 
-______________________________________________________________________
-**[Read the documentation on ReadTheDocs!](https://spotdl.readthedocs.io)**
-______________________________________________________________________
+---
 
+## Features
 
-## Installation
+MenuToSpotdl is a PowerShell wrapper that provides an intuitive menu interface for spotDL with the following features:
 
-Refer to our [Installation Guide](https://spotdl.rtfd.io/en/latest/installation/) for more details.
+- **Interactive Menu Interface**: Easy-to-navigate menu system for all operations
+- **Single & Batch Downloads**: Download individual tracks or queue multiple URLs
+- **iTunes Integration**: Automatically move downloaded music to iTunes library
+- **Configuration Management**: Persistent settings saved in JSON format
+- **Multiple Audio Formats**: Support for MP3, FLAC, OGG, and more
+- **Bitrate Control**: Configurable audio quality settings
+- **YouTube Music Premium**: Support for cookies to access higher quality audio
+- **Metadata Operations**: Save only metadata without downloading audio
+- **Playlist Synchronization**: Keep local folders in sync with Spotify playlists
+- **Queue Management**: View and manage download queues
+
+### Menu Options
+
+1. **Single Download** - Download individual tracks, albums, or playlists
+2. **Batch Download (Queue Mode)** - Add multiple URLs to queue and download all at once
+3. **View Download Queue** - Manage queued downloads
+4. **Save Metadata Only** - Extract and save metadata without downloading audio
+5. **Sync Playlist** - Synchronize local folders with Spotify playlists
+6. **Get Download URLs** - Get YouTube URLs without downloading
+7. **Configuration Settings** - Manage all settings through interactive menus
+8. **Spotify Login Status** - Check authentication status
+9. **Exit** - Close the application
+
+---
+
+## Prerequisites
+
+### spotDL Installation
+
+Before using MenuToSpotdl, you must have spotDL installed on your system.
 
 ### Python (Recommended Method)
-  - _spotDL_ can be installed by running `pip install spotdl`.
-  - To update spotDL run `pip install --upgrade spotdl`
 
-  > On some systems you might have to change `pip` to `pip3`.
+- _spotDL_ requires Python 3.8 or higher.
+- If you don't have Python installed, you can download it from [python.org](https://www.python.org/downloads/).
+- In this project, we recommend using a virtual environment to manage dependencies and isolate the project environment.
+  - Create a virtual environment:
+    ```bash
+    python -m venv venv
+    ```
+  - Activate the virtual environment:
+    - On Windows:
+      ```bash
+      venv\Scripts\activate
+      ```
+    - On macOS/Linux:
+      ```bash
+      source venv/bin/activate
+      ```
+  - Install _spotDL_:
+    ```bash
+    pip install spotdl
+    ```
+  - To update _spotDL_:
+    ```bash
+    pip install --upgrade spotdl
+    ```
+
+> On some systems you might have to change `pip` to `pip3`.
 
 <details>
     <summary style="font-size:1.25em"><strong>Other options</strong></summary>
+    All this methods need to modify the ps1 to start the spotdl correctly
 
 - Prebuilt executable
   - You can download the latest version from the
@@ -48,6 +89,7 @@ Refer to our [Installation Guide](https://spotdl.rtfd.io/en/latest/installation/
   - There is an [Arch User Repository (AUR) package](https://aur.archlinux.org/packages/spotdl/) for
     spotDL.
 - Docker
+
   - Build image:
 
     ```bash
@@ -61,17 +103,16 @@ Refer to our [Installation Guide](https://spotdl.rtfd.io/en/latest/installation/
     docker run --rm -v $(pwd):/music spotdl download [trackUrl]
     ```
 
- - Build from source
-	```bash
-	git clone https://github.com/spotDL/spotify-downloader && cd spotify-downloader
-	pip install poetry
-	poetry install
-	poetry run python3 scripts/build.py
-	```
-	An executable is created in `spotify-downloader/dist/`.
+- Build from source
+  ```bash
+  git clone https://github.com/spotDL/spotify-downloader && cd spotify-downloader
+  pip install poetry
+  poetry install
+  poetry run python3 scripts/build.py
+  ```
+  An executable is created in `spotify-downloader/dist/`.
 
 </details>
-
 
 ### Installing FFmpeg
 
@@ -85,77 +126,80 @@ follow these instructions
 - OSX - `brew install ffmpeg`
 - Linux - `sudo apt install ffmpeg` or use your distro's package manager
 
-## Usage
+---
 
-Using SpotDL without options::
-```sh
-spotdl [urls]
+## Getting Started
+
+1. Clone or download this repository
+2. Ensure you have spotDL and FFmpeg installed (see Prerequisites above)
+3. Run the PowerShell script:
+   ```powershell
+   .\Run.ps1
+   ```
+
+The application will automatically detect and activate a virtual environment if available in the project folder (`.\venv`).
+
+---
+
+## Configuration
+
+MenuToSpotdl uses a `config.json` file to store settings persistently. Configuration can be managed through the interactive menu (Option 7) or by editing the file directly.
+
+### Default Configuration
+
+```json
+{
+  "bitrate": "320k",
+  "outputFolder": "Downloads\\",
+  "moveToItunes": true,
+  "itunesPath": "%USERPROFILE%\\Music\\iTunes\\iTunes Media\\Adicionar Automaticamente ao iTunes",
+  "onlyVerified": true,
+  "audioFormat": "mp3",
+  "embedLyrics": true,
+  "embedAlbumArt": true,
+  "clientId": "",
+  "clientSecret": "",
+  "userAuth": false,
+  "useCookieFile": false,
+  "cookieFilePath": "cookies.txt"
+}
 ```
-You can run _spotDL_ as a package if running it as a script doesn't work:
-```sh
-python -m spotdl [urls]
-```
 
-General usage:
-```sh
-spotdl [operation] [options] QUERY
-```
+### Configuration Options
 
-There are different **operations** spotDL can perform. The *default* is `download`, which simply downloads the songs from YouTube and embeds metadata.
+- **bitrate**: Audio quality (128k, 192k, 256k, 320k)
+- **outputFolder**: Download destination folder
+- **moveToItunes**: Automatically move files to iTunes library
+- **itunesPath**: iTunes automatic folder path
+- **onlyVerified**: Use only verified YouTube results
+- **audioFormat**: Output format (mp3, flac, ogg, m4a, opus)
+- **embedLyrics**: Include lyrics in metadata
+- **embedAlbumArt**: Include album artwork
+- **clientId/clientSecret**: Spotify API credentials (optional)
+- **userAuth**: Use Spotify user authentication
+- **useCookieFile**: Enable YouTube Music Premium cookies
+- **cookieFilePath**: Path to cookies.txt file
 
-The **query** for spotDL is usually a list of Spotify URLs, but for some operations like **sync**, only a single link or file is required.
-For a list of all **options** use ```spotdl -h```
-
-<details>
-<summary style="font-size:1em"><strong>Supported operations</strong></summary>
-
-- `save`: Saves only the metadata from Spotify without downloading anything.
-    - Usage:
-        `spotdl save [query] --save-file {filename}.spotdl`
-
-- `web`: Starts a web interface instead of using the command line. However, it has limited features and only supports downloading single songs.
-
-- `url`: Get direct download link for each song from the query.
-    - Usage:
-        `spotdl url [query]`
-
-- `sync`: Updates directories. Compares the directory with the current state of the playlist. Newly added songs will be downloaded and removed songs will be deleted. No other songs will be downloaded and no other files will be deleted.
-
-    - Usage:
-        `spotdl sync [query] --save-file {filename}.spotdl`
-
-        This create a new **sync** file, to update the directory in the future, use:
-
-        `spotdl sync {filename}.spotdl`
-
-- `meta`: Updates metadata for the provided song files.
-
-</details>
+---
 
 ## Music Sourcing and Audio Quality
 
-spotDL uses YouTube as a source for music downloads. This method is used to avoid any issues related to downloading music from Spotify.
+MenuToSpotdl uses spotDL as its backend, which sources music from YouTube. This method is used to avoid any issues related to downloading music from Spotify.
 
 > **Note**
 > Users are responsible for their actions and potential legal consequences. We do not support unauthorized downloading of copyrighted material and take no responsibility for user actions.
 
 ### Audio Quality
 
-spotDL downloads music from YouTube and is designed to always download the highest possible bitrate; which is 128 kbps for regular users and 256 kbps for YouTube Music premium users.
-
-Check the [Audio Formats](docs/usage.md#audio-formats-and-quality) page for more info.
+spotDL downloads music from YouTube and is designed to always download the highest possible bitrate; which is 128 kbps for regular users and 256 kbps for YouTube Music premium users. MenuToSpotdl provides configurable bitrate settings in its configuration menu.
 
 ## Contributing
 
-Interested in contributing? Check out our [CONTRIBUTING.md](docs/CONTRIBUTING.md) to find
-resources around contributing along with a guide on how to set up a development environment.
+Contributions to MenuToSpotdl are welcome! Feel free to submit issues, feature requests, or pull requests to help improve this PowerShell wrapper.
 
-### Join our amazing community as a code contributor, and help accelerate
+## Acknowledgments
 
-<br><br>
-<a href="https://github.com/spotDL/spotify-downloader/graphs/contributors">
-  <img class="dark-light" src="https://contrib.rocks/image?repo=spotDL/spotify-downloader&anon=0&columns=25&max=100&r=true" />
-</a>
+This project is built on top of the excellent [spotDL](https://github.com/spotDL/spotify-downloader) library. Special thanks to the spotDL development team for creating such a powerful tool.
 
 ## License
 
