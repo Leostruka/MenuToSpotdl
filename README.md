@@ -18,7 +18,7 @@ MenuToSpotdl is a PowerShell wrapper that provides an intuitive menu interface f
 
 - **Interactive Menu Interface**: Easy-to-navigate menu system for all operations
 - **Single & Batch Downloads**: Download individual tracks or queue multiple URLs
-- **iTunes Integration**: Automatically move downloaded music to iTunes library
+- **iTunes Integration**: Automatically move downloaded music to iTunes library (designed for use with older iPods)
 - **Configuration Management**: Persistent settings saved in JSON format
 - **Multiple Audio Formats**: Support for MP3, FLAC, OGG, and more
 - **Bitrate Control**: Configurable audio quality settings
@@ -179,6 +179,19 @@ MenuToSpotdl uses a `config.json` file to store settings persistently. Configura
 - **userAuth**: Use Spotify user authentication
 - **useCookieFile**: Enable YouTube Music Premium cookies
 - **cookieFilePath**: Path to cookies.txt file
+
+---
+
+## iTunes Integration for Classic iPods
+
+The iTunes integration feature was specifically developed to enable the use of Spotify music on older iPod devices. When enabled, downloaded music files are automatically moved to iTunes' auto-import folder, making them available for syncing with classic iPods and other legacy Apple devices.
+
+This feature is particularly useful for:
+- **Classic iPod users** who want to enjoy Spotify playlists on their vintage devices
+- **Automatic library management** - files are seamlessly integrated into iTunes
+- **Legacy device compatibility** - bridging modern streaming with classic hardware
+
+The integration works by moving completed downloads to iTunes' "Automatically Add to iTunes" folder, where iTunes will automatically import and organize the files.
 
 ---
 
