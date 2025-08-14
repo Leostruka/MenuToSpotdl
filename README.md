@@ -212,7 +212,15 @@ Contributions to MenuToSpotdl are welcome! Feel free to submit issues, feature r
 
 ## Acknowledgments
 
-This project is built on top of the excellent [spotDL](https://github.com/spotDL/spotify-downloader) library. Special thanks to the spotDL development team for creating such a powerful tool.
+This project is built on top of the excellent [spotDL](https://github.com/spotDL/spotify-downloader) library created by **spotDL Team**. MenuToSpotdl is simply a PowerShell wrapper that provides a menu interface for the amazing work done by the spotDL developers.
+
+**All the core functionality and music downloading capabilities belong to the original spotDL project.** This wrapper just makes it easier to use spotDL through an interactive menu system.
+
+Special thanks to:
+- The entire [spotDL development team](https://github.com/spotDL/spotify-downloader/graphs/contributors) for creating and maintaining such a powerful and reliable tool
+- The open-source community for making projects like spotDL possible
+
+Please consider supporting the original spotDL project if you find this wrapper useful!
 
 ## License
 
